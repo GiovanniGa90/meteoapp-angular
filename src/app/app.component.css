@@ -1,0 +1,138 @@
+/* Sfondo sfumato e moderno per tutta la pagina */
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1f4068, #162447, #0f172a);
+  color: #ffffff;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.weather-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.weather-title {
+  font-size: 3rem;
+  margin-bottom: 30px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Barra di ricerca stile Modern UI */
+.search-box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.search-box input {
+  width: 75%;
+  padding: 16px 25px;
+  font-size: 16px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  color: white;
+  outline: none;
+}
+
+.search-box input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.search-box button {
+  width: 25%;
+  padding: 16px;
+  font-size: 16px;
+  background-color: #00adb5; /* Un bellissimo azzurro ciano luminoso */
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.search-box button:hover {
+  background-color: #008f95;
+}
+
+/* Scheda del Meteo in stile Glassmorphism */
+.weather-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 40px 30px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  margin-top: 20px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.city-name {
+  font-size: 2.5rem;
+  margin: 0 0 5px 0;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.weather-desc {
+  font-size: 1.2rem;
+  color: #00adb5;
+  margin: 0 0 25px 0;
+  text-transform: capitalize;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.weather-temp {
+  font-size: 5rem;
+  font-weight: 800;
+  margin-bottom: 30px;
+  line-height: 1;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Dettagli avanzati: Umidità e Vento */
+.weather-details {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 25px;
+  margin-top: 10px;
+}
+
+.detail-box {
+  font-size: 1.1rem;
+  color: #e0e0e0;
+}
+
+.detail-box strong {
+  display: block;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  letter-spacing: 1px;
+}
+
+/* Animazione di comparsa fluida */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Ottimizzazione Mobile */
+@media (max-width: 480px) {
+  .weather-title { font-size: 2.2rem; }
+  .city-name { font-size: 2rem; }
+  .weather-temp { font-size: 4rem; }
+  .search-box { flex-direction: column; border-radius: 15px; }
+  .search-box input, .search-box button { width: 100%; border-radius: 15px; }
+}

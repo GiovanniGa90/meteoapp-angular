@@ -1,0 +1,32 @@
+<div class="weather-container">
+  <h1 class="weather-title">MeteoApp ☀️</h1>
+
+  <!-- Barra di ricerca per la città -->
+  <div class="search-box">
+    <input type="text" [(ngModel)]="cittaCercata" (keyup.enter)="cercaMeteo()" placeholder="Scrivi il nome di una città... (es. Roma, New York)">
+    <button (click)="cercaMeteo()">Cerca</button>
+  </div>
+
+  <!-- Scheda del Meteo che compare quando i dati arrivano dal server -->
+  <div class="weather-card" *ngIf="meteoRicevuto">
+    <h2 class="city-name">{{ meteoRicevuto.name }}</h2>
+
+    <!-- Descrizione del tempo in italiano (es. cielo sereno) -->
+    <p class="weather-desc">{{ meteoRicevuto.weather[0].description }}</p>
+
+    <!-- Temperatura principale -->
+    <div class="weather-temp">
+      {{ meteoRicevuto.main.temp | number:'1.0-0' }}°C
+    </div>
+
+    <!-- Dettagli avanzati: Umidità e Vento -->
+    <div class="weather-details">
+      <div class="detail-box">
+        <strong>Umidità:</strong> {{ meteoRicevuto.main.humidity }}%
+      </div>
+      <div class="detail-box">
+        <strong>Vento:</strong> {{ meteoRicevuto.wind.speed }} km/h
+      </div>
+    </div>
+  </div>
+</div>
