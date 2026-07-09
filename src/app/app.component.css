@@ -136,3 +136,113 @@
   .search-box { flex-direction: column; border-radius: 15px; }
   .search-box input, .search-box button { width: 100%; border-radius: 15px; }
 }
+/* Stile moderno per il Banner di Errore */
+.error-banner {
+  background-color: rgba(239, 68, 68, 0.2); /* Rosso moderno semitrasparente */
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5; /* Testo rosso chiaro ad alta leggibilità */
+  padding: 15px 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.15);
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Animazione di comparsa fluida dall'alto */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* --- BANNER DI ERRORE MODERNO --- */
+.error-banner {
+  background-color: rgba(239, 68, 68, 0.2); /* Rosso semitrasparente */
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5; /* Testo ad alta leggibilità */
+  padding: 15px 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.15);
+  animation: slideIn 0.3s ease-out;
+}
+
+/* --- SEZIONE CRONOLOGIA RICERCHE --- */
+.history-container {
+  margin-top: 40px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.05); /* Effetto vetro scuro */
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.history-container h3 {
+  font-size: 1.1rem;
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.history-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Pulsantini della cronologia stile Pill */
+.history-item {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-transform: capitalize; /* Prima lettera sempre maiuscola */
+}
+
+/* Animazione stupenda al passaggio del mouse */
+.history-item:hover {
+  background: #00adb5; /* L'azzurro ciano luminoso dell'app */
+  color: #ffffff;
+  border-color: #00adb5;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 173, 181, 0.4);
+}
+
+/* Animazione di comparsa */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Pulsantino X di cancellazione: all'inizio è invisibile e trasparente */
+.btn-delete {
+  margin-left: 8px;
+  padding: 0 4px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  opacity: 0; /* 👁️ Nasconde la X di base */
+  transition: all 0.2s ease;
+}
+
+/* 🪄 LA MAGIA: Quando passi il mouse sopra la CITTA (.history-item), fai apparire la X (.btn-delete) */
+.history-item:hover .btn-delete {
+  opacity: 1; /* Rende la X visibile */
+}
+
+/* Cambia in rosso acceso se passi il mouse direttamente sopra la X */
+.btn-delete:hover {
+  color: #ef4444;
+  transform: scale(1.2); /* La ingrandisce leggermente */
+}

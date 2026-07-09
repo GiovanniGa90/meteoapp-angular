@@ -6,7 +6,9 @@
     <input type="text" [(ngModel)]="cittaCercata" (keyup.enter)="cercaMeteo()" placeholder="Scrivi il nome di una città... (es. Roma, New York)">
     <button (click)="cercaMeteo()">Cerca</button>
   </div>
-
+<div class="error-banner" *ngIf="erroreMessaggio">
+  {{ erroreMessaggio }}
+</div>
   <!-- Scheda del Meteo che compare quando i dati arrivano dal server -->
   <div class="weather-card" *ngIf="meteoRicevuto">
     <h2 class="city-name">{{ meteoRicevuto.name }}</h2>
@@ -30,3 +32,16 @@
     </div>
   </div>
 </div>
+<!-- 🕒 CRONOLOGIA RICERCHE: Elenco delle città cliccabili -->
+<div class="history-container">
+  <h3>Ultime ricerche 📌</h3>
+  <div class="history-list">
+    <span class="history-item" *ngFor="let citta of cronologiaCitta" (click)="cercaMeteo(citta)">
+      {{ citta }}
+      <!-- ❌ Pulsantino per cancellare la singola città -->
+      <span class="btn-delete" (click)="cancellaDallaCronologia(citta, $event)">×</span>
+    </span>
+  </div>
+</div>
+
+
